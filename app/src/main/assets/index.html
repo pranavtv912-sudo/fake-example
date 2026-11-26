@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b0e" />
+  <meta name="description" content="FF MAX PRO gaming companion for sensitivity planning, HUD layouts and Android optimization." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+  <title>FF MAX PRO</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div><div class="brand-name">FF MAX <span>PRO</span></div><div class="brand-sub">GAMING COMPANION</div></div>
+      </div>
+      <button class="icon-btn" id="installBtn" hidden aria-label="Install app">↓</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-glow"></div>
+        <div class="eyebrow"><span class="live-dot"></span> ANDROID COMPANION</div>
+        <h1>PLAY YOUR<br/><em>OWN WAY.</em></h1>
+        <p>Fine-tune your setup. Plan your HUD. Keep your device ready.</p>
+        <div class="hero-foot"><span>PLAYER CONTROL CENTER</span><span class="version">V1.0.0</span></div>
+      </section>
+
+      <nav class="tabs" aria-label="App sections">
+        <button class="tab active" data-tab="sensitivity"><span>◉</span> Sensitivity</button>
+        <button class="tab" data-tab="hud"><span>▦</span> HUD</button>
+        <button class="tab" data-tab="optimizer"><span>⚡</span> Optimize</button>
+      </nav>
+
+      <section class="page active" id="sensitivity">
+        <div class="section-heading"><div><div class="eyebrow red">CONTROL CENTER / 01</div><h2>Sensitivity</h2></div><span class="section-icon">◉</span></div>
+        <p class="muted">Choose a starting profile, then adjust each value to your preference.</p>
+        <div class="profile-row" id="profiles">
+          <button class="profile selected" data-profile="Balanced">Balanced</button>
+          <button class="profile" data-profile="Aggressive">Aggressive</button>
+          <button class="profile" data-profile="Control">Control</button>
+        </div>
+        <div class="slider-list" id="sliderList"></div>
+        <div class="button-row">
+          <button class="btn btn-secondary" id="resetSensitivity">Reset</button>
+          <button class="btn btn-primary" id="saveSensitivity">Save profile <span>↗</span></button>
+        </div>
+        <div class="notice"><span>ⓘ</span><p>These are personal reference values. Test changes in the game's training area; this app does not apply settings to the game.</p></div>
+      </section>
+
+      <section class="page" id="hud">
+        <div class="section-heading"><div><div class="eyebrow red">LAYOUT STUDIO / 02</div><h2>HUD Studio</h2></div><span class="section-icon">▦</span></div>
+        <p class="muted">Adjust control-size ideas and preview a simple layout on a phone screen.</p>
+        <div class="phone-preview">
+          <div class="preview-top"><span>LAYOUT PREVIEW</span><span>● ● ●</span></div>
+          <div class="game-sky">
+            <div class="crosshair">＋</div>
+            <div class="hud-pill joystick">MOVE</div>
+            <div class="hud-pill fire">FIRE</div>
+            <div class="hud-pill scope">SCOPE</div>
+            <div class="hud-pill jump">JUMP</div>
+            <div class="hud-pill crouch">CROUCH</div>
+          </div>
+          <div class="preview-caption">Illustrative preview · not connected to the game</div>
+        </div>
+        <div class="slider-list" id="hudSliders"></div>
+        <div class="button-row">
+          <button class="btn btn-secondary" id="resetHud">Reset</button>
+          <button class="btn btn-primary" id="copyHud">Copy layout values <span>↗</span></button>
+        </div>
+      </section>
+
+      <section class="page" id="optimizer">
+        <div class="section-heading"><div><div class="eyebrow red">DEVICE CARE / 03</div><h2>Optimize</h2></div><span class="section-icon">⚡</span></div>
+        <p class="muted">A practical checklist for smoother, more comfortable play.</p>
+        <div class="progress-card">
+          <div class="progress-meta"><div><strong id="progressCount">0/5</strong><small>CHECKLIST COMPLETE</small></div><span class="progress-bolt">⚡</span></div>
+          <div class="progress-track"><div id="progressBar"></div></div>
+        </div>
+        <div class="checklist" id="checklist"></div>
+        <div class="device-card"><div class="device-symbol">▣</div><div><strong>Display & device</strong><p>Use your phone's built-in display and game-mode settings. Keep the device cool and avoid unknown booster apps.</p></div></div>
+      </section>
+
+      <section class="bottom-note">
+        <div class="shield">✓</div><div><strong>Companion app. No game modification.</strong><p>Does not inject into, automate, or alter Free Fire MAX. No anti-ban guarantee.</p></div>
+      </section>
+    </main>
+
+    <footer><span>FF MAX PRO</span><span>BUILT FOR YOUR SETUP</span></footer>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
